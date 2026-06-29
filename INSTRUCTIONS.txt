@@ -1,0 +1,38 @@
+GITBOT - QUICK START GUIDE
+==========================
+
+GitBot is a tool that automates initializing a local git repository, creating a matching private repo on GitHub, and pushing your files.
+
+HOW TO SET IT UP:
+----------------
+1. Install requirements:
+   Open your command prompt/terminal and run:
+   pip install -r requirements.txt
+
+2. Create your configuration file:
+   In the same folder as `git_bot.py`, create a file named `.env` and add your GitHub Personal Access Token like this:
+   
+   GITHUB_TOKEN=your_github_token_here
+
+   (Note: To generate a token, go to GitHub Settings -> Developer settings -> Personal access tokens -> Tokens (classic) -> Generate new token with 'repo' scope).
+
+3. Setup CLI command (Windows):
+   - Edit the `gitbot.bat` file to point to where you saved `git_bot.py`. E.g.:
+     python "C:\path\to\folder\git_bot.py" %*
+   - Add the folder containing `gitbot.bat` to your Windows Environment variables (System PATH) so you can run it from any directory.
+
+
+HOW TO USE IT:
+-------------
+1. Open your command prompt/terminal.
+2. Navigate to the folder you want to sync.
+3. Run:
+   gitbot "your commit message"
+
+GitBot will:
+- Initialize git locally if it's not already.
+- Create a private repository on your GitHub account with the folder's name.
+- Link your local repo to the new GitHub repo.
+- Stage and commit all changes.
+- Push the commits to GitHub.
+- Copy the public GitHub URL to your clipboard automatically!
